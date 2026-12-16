@@ -108,7 +108,9 @@ OPENAI_BASE_URL=http://localhost:11434/v1
 
 ```sh
 # Сгенерировать письмо по ID из дайджеста или URL (автоматически копируется в буфер обмена)
-python3 jobhunt.py letter a1b2c3d4e5
+python3 jobhunt.py letter a1b2c3d4e5                # обычное: 500–1000 символов (по умолчанию)
+python3 jobhunt.py letter a1b2c3d4e5 --size short   # короткое: 200–400 символов (массовые отклики)
+python3 jobhunt.py letter a1b2c3d4e5 --size long    # подробное: 1000–1500 символов (ключевая вакансия)
 
 # Письмо для любой внешней вакансии через stdin
 pbpaste | python3 jobhunt.py letter -        # macOS

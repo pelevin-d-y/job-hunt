@@ -6,11 +6,28 @@ import sys
 
 from src import ai, buttons, config, track
 
+SIZE_RULES = {
+    "short": "200–400 символов (1 короткий абзац, 2–3 ёмких предложения — для быстрого отклика)",
+    "normal": "500–900 символов (2–3 коротких абзаца, строго не больше 1000 символов — стандартный отклик)",
+    "long": "1000–1400 символов (3 коротких абзаца с глубокой привязкой к задачам, строго не больше 1500 символов)",
+}
+
+CALLBACK_SIZES = {
+    "lshort": "short",
+    "letter": "normal",
+    "llong": "long",
+}
+
+
+def parse_callback_size(ref: str) -> str | None:
+    action = ref.rsplit(":", 1)[-1] if ":" in ref else ""
+    return CALLBACK_SIZES.get(action)
+
 
 def find(ref: str) -> dict:
     if ref == "-":
         return {"desc": sys.stdin.read()}
-    if ref.endswith(":letter"):
+    if parse_callback_size(ref):
         _, i, _, jobs = buttons.load(ref)
         return jobs[i]
     return track.find(ref.lstrip("#"))
@@ -35,7 +52,9 @@ def copy_to_clipboard(text: str) -> bool:
     return False
 
 
-def draft(j: dict, cfg: dict | None = None) -> str:
+def draft(j: dict, *, size: str = "normal", cfg: dict | None = None) -> str:
+    if size not in SIZE_RULES:
+        raise ValueError(f"Неизвестный размер письма: {size}. Доступны: {', '.join(SIZE_RULES)}")
     cfg = cfg or config.load_config(allow_example=True)
     ddir = config.data_dir()
     if not j.get("desc"):
@@ -50,7 +69,7 @@ def draft(j: dict, cfg: dict | None = None) -> str:
     if not data.get("desc") and not data.get("fit"):
         raise SystemExit("Нет описания вакансии. Передай текст через stdin: cat job.txt | python3 jobhunt.py letter -")
 
-    rules = config.load_prompt("letter.md")
+    rules = config.load_prompt("letter.md").replace("{size_rule}", SIZE_RULES[size])
     resume = config.load_text_file("resume.md")
     provider, model, timeout = ai.resolve_ai_settings(cfg)
     prompt_text = f"{rules}\n\n{resume}\n\nВакансия JSON\n{json.dumps(data, ensure_ascii=False)}"
@@ -60,9 +79,10 @@ def draft(j: dict, cfg: dict | None = None) -> str:
     return text
 
 
-def run_letter(ref: str, *, to_clipboard: bool = True, cfg: dict | None = None) -> str:
+def run_letter(ref: str, *, size: str = "normal", to_clipboard: bool = True, cfg: dict | None = None) -> str:
     j = find(ref)
-    text = draft(j, cfg=cfg)
+    resolved_size = parse_callback_size(ref) or size
+    text = draft(j, size=resolved_size, cfg=cfg)
     if to_clipboard and sys.stdout.isatty():
         if copy_to_clipboard(text):
             print("Письмо скопировано в буфер обмена", file=sys.stderr)

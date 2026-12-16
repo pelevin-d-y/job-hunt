@@ -155,11 +155,11 @@ def send_buttons(archive_id: str):
     return send_text(text, keyboard=keyboard, html_mode=True)
 
 
-def _send_letter_async(callback_data: str):
+def _send_letter_async(callback_data: str, size: str = "normal"):
     chat = _chat_id()
     try:
         j = letter.find(callback_data)
-        body = letter.draft(j)
+        body = letter.draft(j, size=size)
         header = f"✉️ {j['company']} · {j['title']}\n\n" if j.get("company") else ""
         text = (header + body).strip()[:4000]
     except Exception as e:
@@ -180,7 +180,8 @@ def handle_press(query: dict):
     if msg_chat.get("type") != "private" or str(msg_chat.get("id")) != chat or str(sender.get("id")) != chat or not data:
         return
     cb_id = query["id"]
-    if data.endswith(":letter"):
+    size = letter.parse_callback_size(data)
+    if size:
         try:
             api(
                 "answerCallbackQuery",
@@ -188,7 +189,7 @@ def handle_press(query: dict):
             )
         except Exception:
             pass
-        threading.Thread(target=_send_letter_async, args=(data,), daemon=True).start()
+        threading.Thread(target=_send_letter_async, args=(data, size), daemon=True).start()
         return
 
     try:

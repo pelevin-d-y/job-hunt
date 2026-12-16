@@ -89,6 +89,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_let = sub.add_parser("letter", help="Сгенерировать черновик сопроводительного письма")
     p_let.add_argument("ref", help="ID вакансии из дайджеста, URL или '-' для чтения описания из stdin")
+    p_let.add_argument(
+        "--size",
+        choices=tuple(letter.SIZE_RULES.keys()),
+        default="normal",
+        help="Объём письма: short (200–400), normal (500–1000, по умолчанию), long (1000–1500 симв.)",
+    )
     p_let.add_argument("--no-clip", action="store_true", help="Не копировать письмо в буфер обмена")
 
     p_tr = sub.add_parser("track", help="Отметить статус вакансии или показать статистику конверсии")
@@ -141,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             tg.listen()
         return 0
     if args.cmd == "letter":
-        letter.run_letter(args.ref, to_clipboard=not args.no_clip)
+        letter.run_letter(args.ref, size=args.size, to_clipboard=not args.no_clip)
         return 0
     if args.cmd == "track":
         if args.key and args.status:

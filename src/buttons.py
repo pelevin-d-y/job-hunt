@@ -59,7 +59,11 @@ def menu(data: str) -> dict:
             choices[:2],
             choices[2:4],
             choices[4:],
-            [button("✉️ Сопроводительное письмо", "letter")],
+            [
+                button("✉️ Короткое", "lshort"),
+                button("✉️ Обычное", "letter"),
+                button("✉️ Подробное", "llong"),
+            ],
             back,
         ]
     elif action == "skip":

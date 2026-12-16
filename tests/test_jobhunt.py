@@ -369,8 +369,12 @@ class TelegramButtonsAndLetterTest(unittest.TestCase):
         self.assertEqual((event["id"], event["status"], event["reason"]), ("1", "пропуск", "Зарплата"))
 
     def test_cover_letter(self):
-        btn = buttons.menu(self.stamp + ":3:open")["reply_markup"]["inline_keyboard"][-2][0]["callback_data"]
-        self.assertEqual(btn, self.stamp + ":3:letter")
+        letter_row = buttons.menu(self.stamp + ":3:open")["reply_markup"]["inline_keyboard"][-2]
+        self.assertEqual(
+            [b["callback_data"] for b in letter_row],
+            [self.stamp + ":3:lshort", self.stamp + ":3:letter", self.stamp + ":3:llong"],
+        )
+        btn = letter_row[1]["callback_data"]
         with self.assertRaises(SystemExit):
             letter.draft(letter.find(btn))
         jobs = json.loads((self.ddir / "archive" / f"{self.stamp}.json").read_text())
@@ -379,10 +383,17 @@ class TelegramButtonsAndLetterTest(unittest.TestCase):
         with patch.object(ai, "ask", return_value=" Dear team \n") as ask_mock:
             self.assertEqual(letter.draft(letter.find(btn)), "Dear team")
             self.assertEqual(letter.find("3"), jobs[3])
-        _, _, prompt_text = ask_mock.call_args.args
-        self.assertIn("FACTS", prompt_text)
-        self.assertIn("Build React tables", prompt_text)
-        self.assertNotIn("example.org", prompt_text)
+            _, _, normal_prompt = ask_mock.call_args.args
+            self.assertIn("500–900 символов", normal_prompt)
+            self.assertIn("FACTS", normal_prompt)
+            self.assertIn("Build React tables", normal_prompt)
+            self.assertNotIn("example.org", normal_prompt)
+
+            letter.draft(letter.find(letter_row[0]["callback_data"]), size="short")
+            self.assertIn("200–400 символов", ask_mock.call_args.args[2])
+
+            letter.draft(letter.find(letter_row[2]["callback_data"]), size="long")
+            self.assertIn("1000–1400 символов", ask_mock.call_args.args[2])
 
     def test_tg_send_fallback_and_button_press(self):
         calls = []
