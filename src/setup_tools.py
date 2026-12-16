@@ -189,6 +189,24 @@ def _render_plist(label: str, args: list[str], workdir: Path, log_path: Path, pa
     )
 
 
+def _clean_path(py: str) -> str:
+    raw = (os.environ.get("PATH") or "").split(os.pathsep)
+    extras = [
+        str(Path(py).parent),
+        "/opt/homebrew/bin",
+        str(Path.home() / ".local" / "bin"),
+        "/usr/local/bin",
+        "/usr/bin",
+        "/bin",
+    ]
+    cleaned: list[str] = []
+    for entry in [*extras, *raw]:
+        if not entry or "agy-sessions" in entry or entry in cleaned:
+            continue
+        cleaned.append(entry)
+    return os.pathsep.join(cleaned)
+
+
 def generate_schedule(*, hour: int = 10, minute: int = 0, fmt: str = "auto"):
     root = config.ROOT
     py = sys.executable
@@ -200,11 +218,12 @@ def generate_schedule(*, hour: int = 10, minute: int = 0, fmt: str = "auto"):
         out_dir = root / "launchd"
         out_dir.mkdir(exist_ok=True)
         logs = Path.home() / "Library" / "Logs" / "jobhunt"
-        path_env = os.environ.get("PATH") or "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+        path_env = _clean_path(py)
+        digest_cmd = ["/usr/bin/caffeinate", "-i", py, script, "run"] if Path("/usr/bin/caffeinate").exists() else [py, script, "run"]
         digest_plist = out_dir / "com.jobhunt.digest.plist"
         buttons_plist = out_dir / "com.jobhunt.buttons.plist"
         digest_plist.write_text(
-            _render_plist("com.jobhunt.digest", [py, script, "run"], root, logs / "digest.log", path_env, calendar=(hour, minute)),
+            _render_plist("com.jobhunt.digest", digest_cmd, root, logs / "digest.log", path_env, calendar=(hour, minute)),
             encoding="utf-8",
         )
         buttons_plist.write_text(
