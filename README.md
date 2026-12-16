@@ -63,15 +63,24 @@ python3 jobhunt.py run --preview --from-files
 
 ## Настройка ИИ-провайдера
 
-Провайдер и модель задаются в `config/config.toml` (`[ai]`) или в `.env` (переменные окружения имеют приоритет):
+Провайдер и модель задаются в `config/config.toml` (`[ai]`) или в `.env` (переменные окружения имеют приоритет).
+
+**По обычной подписке (без API-ключа):**
 
 | `AI_PROVIDER` | Как работает | Модель по умолчанию | Что нужно |
 |---|---|---|---|
-| `claude` | Claude Code CLI (`claude -p`) | `sonnet` | Установленный и авторизованный `claude` |
+| `claude` | Claude Code CLI (`claude -p`) | `sonnet` | Подписка Claude Pro/Max + `claude login` |
+| `codex` | OpenAI Codex CLI (`codex exec`) | по умолчанию из Codex | Подписка ChatGPT Plus/Pro + `codex login` |
 | `antigravity` | Antigravity CLI (`agy`) | `gemini-4-neon-medium` | Установленный и авторизованный `agy` |
-| `codex` | Codex CLI (`codex exec`) | `o4-mini` | Установленный и авторизованный `codex` |
+
+**По API-ключу (отдельная оплата за токены или локальная модель):**
+
+| `AI_PROVIDER` | Как работает | Модель по умолчанию | Что нужно |
+|---|---|---|---|
 | `openai` | HTTP API (OpenAI / OpenRouter / Ollama) | `gpt-4o-mini` | `OPENAI_API_KEY` (+ опционально `OPENAI_BASE_URL`) |
 | `anthropic` | HTTP API Anthropic | `claude-sonnet-4-20250514` | `ANTHROPIC_API_KEY` |
+
+> Важно: подписка ChatGPT Plus/Pro **не даёт** `OPENAI_API_KEY`. Для работы по подписке OpenAI ставь `AI_PROVIDER=codex` (а не `openai`) и авторизуйся через `codex login`. То же самое для Claude: по подписке используй `AI_PROVIDER=claude`, а не `anthropic`.
 
 Пример разового прогона с другой моделью:
 

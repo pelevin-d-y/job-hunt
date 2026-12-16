@@ -242,6 +242,16 @@ class DigestAndAiTest(unittest.TestCase):
             self.assertIn(self.j["title"], message)
             self.assertNotIn(self.j["url"], message)
 
+            os.environ.update(AI_PROVIDER="codex", AI_MODEL="")
+            run.return_value.stdout = json.dumps({"0": self.r})
+            (row,) = score.score_jobs([self.j], self.cfg)
+            self.assertEqual(row["score"], 9)
+            codex_cmd = run.call_args.args[0]
+            self.assertEqual(codex_cmd[:2], ["codex", "exec"])
+            self.assertIn("--skip-git-repo-check", codex_cmd)
+            self.assertIn("--ephemeral", codex_cmd)
+            self.assertNotIn("--model", codex_cmd)
+
         os.environ.update(AI_PROVIDER="openai", AI_MODEL="gpt-test", OPENAI_API_KEY="sk-1")
         with patch.object(ai, "_http_post_json", return_value={"choices": [{"message": {"content": json.dumps({"0": self.r})}}]}) as post:
             (row,) = score.score_jobs([self.j], self.cfg)

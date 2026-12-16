@@ -129,12 +129,12 @@ def doctor(*, offline: bool = False) -> int:
             if has_key or "api.openai.com" not in base:
                 report("ok", f"ИИ-провайдер: openai ({shown_model}, {base})")
             else:
-                report("err", "ИИ-провайдер openai: не задан OPENAI_API_KEY в .env")
+                report("err", "ИИ-провайдер openai: не задан OPENAI_API_KEY в .env (если у тебя подписка ChatGPT Plus/Pro — поставь AI_PROVIDER=codex)")
         elif provider == "anthropic":
             if (os.getenv("ANTHROPIC_API_KEY") or "").strip():
                 report("ok", f"ИИ-провайдер: anthropic ({shown_model})")
             else:
-                report("err", "ИИ-провайдер anthropic: не задан ANTHROPIC_API_KEY в .env")
+                report("err", "ИИ-провайдер anthropic: не задан ANTHROPIC_API_KEY в .env (если у тебя подписка Claude Pro/Max — поставь AI_PROVIDER=claude)")
 
     token = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
     chat = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()

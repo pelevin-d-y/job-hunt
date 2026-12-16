@@ -6,11 +6,12 @@ import tempfile
 import urllib.error
 import urllib.request
 from contextlib import nullcontext
+from pathlib import Path
 
 DEFAULT_MODELS = {
     "claude": "sonnet",
     "antigravity": "gemini-4-neon-medium",
-    "codex": "o4-mini",
+    "codex": "",
     "openai": "gpt-4o-mini",
     "anthropic": "claude-sonnet-4-20250514",
 }
@@ -137,18 +138,24 @@ def ask(provider: str, model: str | None, text: str, timeout: int = 600) -> str:
             "exec",
             "--sandbox",
             "read-only",
-            "--model",
-            model or DEFAULT_MODELS["codex"],
-            "-",
+            "--skip-git-repo-check",
+            "--ephemeral",
         ]
+        if model:
+            cmd += ["--model", model]
     else:
         raise ValueError(f"Неизвестный AI_PROVIDER: {provider}. Доступны: {', '.join(SUPPORTED_PROVIDERS)}")
 
     env = {k: v for k, v in os.environ.items() if not k.startswith("TELEGRAM_")}
     try:
         with (tempfile.TemporaryDirectory() if use_temp_cwd else nullcontext()) as cwd:
+            run_cmd = list(cmd)
+            codex_out = None
+            if provider == "codex" and cwd:
+                codex_out = Path(cwd) / "last_message.txt"
+                run_cmd += ["-o", str(codex_out), "-"]
             result = subprocess.run(
-                cmd,
+                run_cmd,
                 input=stdin_text,
                 cwd=cwd,
                 env=env,
@@ -157,6 +164,8 @@ def ask(provider: str, model: str | None, text: str, timeout: int = 600) -> str:
                 text=True,
                 timeout=timeout,
             )
+            if codex_out and codex_out.exists():
+                return codex_out.read_text(encoding="utf-8")
     except FileNotFoundError as e:
         raise RuntimeError(f"CLI-утилита «{cmd[0]}» не найдена в PATH (AI_PROVIDER={provider})") from e
     except subprocess.CalledProcessError as e:
