@@ -418,25 +418,23 @@ class TelegramButtonsAndLetterTest(unittest.TestCase):
         }
         with patch.object(tg, "api", side_effect=fake_api), redirect_stdout(io.StringIO()):
             tg.handle_press(query)
-        self.assertEqual([c[0] for c in calls], ["answerCallbackQuery", "editMessageReplyMarkup"])
+        self.assertIn("editMessageReplyMarkup", [c[0] for c in calls])
         self.assertEqual(track.events()[0]["status"], "интерес")
 
         # При 'message is not modified' (залипший UI клиента) клавиатура принудительно перерисовывается
-        resync_calls = []
+        edit_calls = []
 
         def not_modified_api(method, body=None, **kwargs):
-            resync_calls.append((method, body))
-            if method == "editMessageReplyMarkup" and len(resync_calls) == 2:
-                raise RuntimeError("Bad Request: message is not modified")
+            if method == "editMessageReplyMarkup":
+                edit_calls.append(body)
+                if len(edit_calls) == 1:
+                    raise RuntimeError("Bad Request: message is not modified")
             return {}
 
         with patch.object(tg, "api", side_effect=not_modified_api), redirect_stdout(io.StringIO()):
             tg.handle_press(query | {"data": f"{self.stamp}:0:list"})
-        self.assertEqual(
-            [c[0] for c in resync_calls],
-            ["answerCallbackQuery", "editMessageReplyMarkup", "editMessageReplyMarkup", "editMessageReplyMarkup"],
-        )
-        self.assertEqual(resync_calls[2][1]["reply_markup"], {"inline_keyboard": []})
+        self.assertEqual(len(edit_calls), 3)
+        self.assertEqual(edit_calls[1]["reply_markup"], {"inline_keyboard": []})
 
     def test_reject_bad_callback(self):
         for data in ["../../file:0:apply", self.stamp + ":99:apply", self.stamp + ":2:garbage"]:

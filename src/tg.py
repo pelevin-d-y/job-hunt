@@ -186,9 +186,10 @@ def handle_press(query: dict):
             api(
                 "answerCallbackQuery",
                 {"callback_query_id": cb_id, "text": "Пишу письмо. Пришлю отдельным сообщением через 1–2 минуты."},
+                timeout=8,
             )
-        except Exception:
-            pass
+        except Exception as e:
+            print(datetime.now(timezone.utc).isoformat(), "answerCallbackQuery failed:", e, file=sys.stderr, flush=True)
         threading.Thread(target=_send_letter_async, args=(data, size), daemon=True).start()
         return
 
@@ -204,22 +205,27 @@ def handle_press(query: dict):
                     "text": "Не удалось обновить статус. Проверь архив и лог бота.",
                     "show_alert": True,
                 },
+                timeout=8,
             )
         except Exception:
             pass
         return
 
-    try:
-        api("answerCallbackQuery", {"callback_query_id": cb_id, "text": result.get("toast", "")})
-    except Exception:
-        pass
+    def _answer():
+        try:
+            api("answerCallbackQuery", {"callback_query_id": cb_id, "text": result.get("toast", "")}, timeout=8)
+        except Exception as e:
+            print(datetime.now(timezone.utc).isoformat(), "answerCallbackQuery failed:", e, file=sys.stderr, flush=True)
+
+    # Отвечаем на toast параллельно, чтобы сетевая задержка не блокировала перерисовку кнопок.
+    threading.Thread(target=_answer, daemon=True).start()
     edit_payload = {
         "chat_id": chat,
         "message_id": query["message"]["message_id"],
         "reply_markup": result["reply_markup"],
     }
     try:
-        api("editMessageReplyMarkup", edit_payload)
+        api("editMessageReplyMarkup", edit_payload, timeout=10)
         print(datetime.now(timezone.utc).isoformat(), "Job menu updated:", data, flush=True)
     except RuntimeError as e:
         if "message is not modified" not in str(e):
@@ -227,8 +233,8 @@ def handle_press(query: dict):
         # Telegram Desktop иногда не перерисовывает inline-клавиатуру после пропущенного апдейта:
         # принудительный сброс и повторная установка заставляют клиент обновить кнопки.
         print(datetime.now(timezone.utc).isoformat(), "Job menu resync (not modified):", data, flush=True)
-        api("editMessageReplyMarkup", edit_payload | {"reply_markup": {"inline_keyboard": []}})
-        api("editMessageReplyMarkup", edit_payload)
+        api("editMessageReplyMarkup", edit_payload | {"reply_markup": {"inline_keyboard": []}}, timeout=10)
+        api("editMessageReplyMarkup", edit_payload, timeout=10)
 
 
 def listen():
@@ -238,10 +244,10 @@ def listen():
     print(datetime.now(timezone.utc).isoformat(), "Listening for Telegram buttons...", flush=True)
     while True:
         try:
-            payload = {"timeout": 30, "allowed_updates": ["callback_query"]}
+            payload = {"timeout": 10, "allowed_updates": ["callback_query"]}
             if offset is not None:
                 payload["offset"] = offset
-            updates = api("getUpdates", payload, timeout=45)
+            updates = api("getUpdates", payload, timeout=15)
             for u in updates:
                 offset = u["update_id"] + 1
                 if u.get("callback_query"):
@@ -254,4 +260,4 @@ def listen():
             return
         except Exception as e:
             print(datetime.now(timezone.utc).isoformat(), "Polling failed:", e, file=sys.stderr, flush=True)
-            time.sleep(10)
+            time.sleep(2)
