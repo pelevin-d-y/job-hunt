@@ -213,19 +213,22 @@ def handle_press(query: dict):
         api("answerCallbackQuery", {"callback_query_id": cb_id, "text": result.get("toast", "")})
     except Exception:
         pass
+    edit_payload = {
+        "chat_id": chat,
+        "message_id": query["message"]["message_id"],
+        "reply_markup": result["reply_markup"],
+    }
     try:
-        api(
-            "editMessageReplyMarkup",
-            {
-                "chat_id": chat,
-                "message_id": query["message"]["message_id"],
-                "reply_markup": result["reply_markup"],
-            },
-        )
+        api("editMessageReplyMarkup", edit_payload)
+        print(datetime.now(timezone.utc).isoformat(), "Job menu updated:", data, flush=True)
     except RuntimeError as e:
         if "message is not modified" not in str(e):
             raise
-    print(datetime.now(timezone.utc).isoformat(), "Job menu updated", flush=True)
+        # Telegram Desktop иногда не перерисовывает inline-клавиатуру после пропущенного апдейта:
+        # принудительный сброс и повторная установка заставляют клиент обновить кнопки.
+        print(datetime.now(timezone.utc).isoformat(), "Job menu resync (not modified):", data, flush=True)
+        api("editMessageReplyMarkup", edit_payload | {"reply_markup": {"inline_keyboard": []}})
+        api("editMessageReplyMarkup", edit_payload)
 
 
 def listen():
