@@ -1,0 +1,251 @@
+# Пресет Backend (Python / Go / Java / Node.js).
+# Создан через `python3 jobhunt.py init --preset backend` — настрой под свой основной язык.
+
+[search]
+max_age_days = 21
+max_age_ats_days = 45
+
+title_include = [
+  "back[- ]?end",
+  "бэк[- ]?[еэ]нд",
+  "python",
+  "golang",
+  "\\bgo\\b",
+  "\\bjava\\b",
+  "kotlin",
+  "\\bnode(\\.?js)?\\b",
+  "server[- ]?side",
+  "api engineer",
+  "distributed systems",
+  "software (engineer|developer)",
+  "platform engineer",
+  "full[- ]?stack",
+  "разработчик (python|go|golang|java|backend|бэкенд)",
+]
+
+title_exclude = [
+  "\\bintern\\b",
+  "internship",
+  "junior",
+  "\\bjr\\b",
+  "стаж[её]р",
+  "младший",
+  "руководитель",
+  "graduate",
+  "\\bstaff\\b",
+  "principal",
+  "distinguished",
+  "director",
+  "\\bvp\\b",
+  "head of",
+  "manager",
+  "account executive",
+  "\\bsdr\\b",
+  "\\bbdr\\b",
+  "sales (engineer|representative)",
+  "recruit",
+  "designer",
+  "trainee",
+  "analyst",
+  "аналитик",
+  "\\bqa\\b",
+  "\\bsdet\\b",
+  "\\baqa\\b",
+  "test (engineer|automation)",
+  "тестировщик",
+  "front[- ]?end",
+  "фронт[- ]?[еэ]нд",
+  "react native",
+  "french",
+  "german\\b",
+  "spanish",
+  "italian",
+  "japanese",
+  "korean",
+  "mandarin",
+  "portuguese",
+  "dutch",
+  "polish",
+  "turkish",
+  "arabic",
+  "hebrew",
+]
+
+primary_stack = [
+  "back[- ]?end",
+  "бэк[- ]?[еэ]нд",
+  "python",
+  "golang",
+  "\\bgo\\b",
+  "\\bjava\\b",
+  "kotlin",
+  "\\bnode",
+  "django",
+  "fastapi",
+  "spring",
+  "postgres",
+  "kafka",
+  "microservices",
+]
+
+other_stack_exclude = [
+  "\\.net",
+  "c#",
+  "php",
+  "laravel",
+  "ruby",
+  "rails",
+  "\\bios\\b",
+  "android",
+  "swift",
+  "flutter",
+  "embedded",
+  "firmware",
+  "salesforce",
+  "sap\\b",
+  "mobile",
+  "1с",
+  "1c\\b",
+  "битрикс",
+  "bitrix",
+  "wordpress",
+]
+
+[geo]
+remote_only = true
+
+local_locations = [
+  "russia",
+  "moscow",
+  "россия",
+  "москва",
+  "\\bрф\\b",
+  "georgia(?!,? (usa|us\\b|atlanta))",
+  "tbilisi",
+  "batumi",
+  "грузия",
+  "тбилиси",
+  "armenia",
+  "kazakhstan",
+  "казахстан",
+  "serbia",
+  "cyprus",
+  "turkey",
+  "\\bcis\\b",
+  "caucasus",
+]
+
+wide_remote = [
+  "anywhere",
+  "worldwide",
+  "emea",
+  "global",
+  "весь мир",
+]
+
+good_locations = [
+  "remote",
+  "europe",
+  "\\beu\\b",
+  "international",
+  "distributed",
+  "cet",
+  "gmt",
+  "utc",
+]
+
+excluded_locations = [
+  "\\b(us|usa|u\\.s\\.|united states|canada|north america|americas|latam|latin america|brazil|mexico|colombia|argentina|chile|peru|india|pakistan|apac|asia|australia|new zealand|japan|tokyo|china|shanghai|singapore|philippines|indonesia|vietnam|malaysia|korea|africa|nigeria|kenya|egypt|new york|nyc|san francisco|sf|seattle|austin|boston|chicago|denver|toronto|vancouver|atlanta|[A-Z][a-z]+, (CA|NY|TX|WA|MA|IL|CO|GA|FL|NC|VA|OR|UT|AZ|MN|PA|NJ|OH))\\b",
+]
+
+anywhere_in_allowed = ["world", "emea", "russia", "georgia"]
+anywhere_in_unclear = ["europe"]
+utc_range = [3, 4]
+
+[sources]
+greenhouse = true
+lever = true
+ashby = true
+remotive = true
+remoteok = true
+himalayas = true
+wwr = true
+hn = true
+
+hh = true
+habr = true
+getmatch = true
+djinni = true
+rocketship = true
+telegram = true
+yandex = true
+huntflow = true
+
+wellfound = false
+linkedin = false
+
+[sources.queries]
+ru = [
+  "backend",
+  "бэкенд",
+  "python разработчик",
+  "golang",
+  "go разработчик",
+  "node.js backend",
+  "java developer",
+]
+remotive = [
+  "category=software-dev",
+  "search=backend",
+  "search=python",
+  "search=golang",
+]
+himalayas = [
+  "backend engineer",
+  "python developer",
+  "golang engineer",
+  "software engineer backend",
+]
+wwr = [
+  "remote-back-end-programming-jobs",
+  "remote-full-stack-programming-jobs",
+]
+getmatch_slug_include = "back-?end|python|golang|\\bgo\\b|java|node-js"
+getmatch_slug_exclude = "\\bqa\\b|junior|front-?end|mobile"
+djinni_keyword = "Python"
+rocketship_slug = "backend-developer"
+wellfound_roles = ["backend-engineer", "software-engineer"]
+linkedin_keywords = "Backend Engineer"
+linkedin_location = "EMEA"
+# Добавь свои публичные Telegram-каналы вида channel_name или channel_name?q=%23tag
+telegram_channels = ["itjobsfeed?q=%23backend"]
+telegram_title_pattern = "back[- ]?end|бэк[- ]?[еэ]нд|python|golang|\\bgo\\b|java|node\\.js"
+yandex_professions = ["backend-developer"]
+huntflow_slug_include = "back|python|golang|java|node|software"
+
+[digest]
+max_items = 15
+max_today = 7
+max_geo = 3
+max_practice = 3
+practice_level = "middle"
+levels = ["senior", "middle+", "middle"]
+resume_langs = ["RU", "EN"]
+
+[digest.roles.BE]
+label = "Backend"
+quota = 10
+
+[digest.roles.PLATFORM]
+label = "Platform / Distributed"
+quota = 3
+
+[digest.roles.OTHER]
+label = "Software Engineer"
+quota = 2
+
+[ai]
+provider = "claude"
+model = ""
+batch_size = 30
+timeout = 600

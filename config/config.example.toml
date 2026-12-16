@@ -1,0 +1,296 @@
+# Основные настройки Job Hunt.
+# Скопируй в config/config.toml (или запусти `python3 jobhunt.py init`) и настрой под себя.
+
+[search]
+# Максимальный возраст вакансии в днях для агрегаторов и карьерных страниц компаний
+max_age_days = 21
+max_age_ats_days = 45
+
+# Первичный фильтр по названию вакансии (регистронезависимые регулярные выражения).
+# Вакансия проходит, если совпало хотя бы одно из title_include и ни одно из title_exclude.
+title_include = [
+  "front[- ]?end",
+  "full[- ]?stack",
+  "typescript",
+  "javascript",
+  "\\breact\\b",
+  "next\\.?js",
+  "\\bnode(\\.?js)?\\b",
+  "\\bvue\\b",
+  "фронт[- ]?[еэ]нд",
+  "разработчик интерфейсов",
+  "ui (engineer|developer)",
+  "фул+стек",
+  "веб-разработчик",
+  "web-разработчик",
+  "web (engineer|developer)",
+  "product engineer",
+  "software (engineer|developer)",
+  "backend engineer",
+  "back[- ]end engineer",
+]
+
+title_exclude = [
+  "\\bintern\\b",
+  "internship",
+  "junior",
+  "\\bjr\\b",
+  "стаж[её]р",
+  "младший",
+  "руководитель",
+  "graduate",
+  "\\bstaff\\b",
+  "principal",
+  "distinguished",
+  "director",
+  "\\bvp\\b",
+  "head of",
+  "manager",
+  "account executive",
+  "\\bsdr\\b",
+  "\\bbdr\\b",
+  "sales (engineer|representative)",
+  "recruit",
+  "designer",
+  "trainee",
+  "analyst",
+  "react native",
+  "аналитик",
+  "\\bqa\\b",
+  "\\bsdet\\b",
+  "\\baqa\\b",
+  "test (engineer|automation)",
+  "тестировщик",
+  "french",
+  "german\\b",
+  "spanish",
+  "italian",
+  "japanese",
+  "korean",
+  "mandarin",
+  "portuguese",
+  "dutch",
+  "polish",
+  "turkish",
+  "arabic",
+  "hebrew",
+]
+
+# Если в названии есть чужой стек (other_stack_exclude), вакансия отсеивается,
+# если только в названии не упомянут также основной стек (primary_stack).
+# Пример: "Full-stack (Python/React)" пройдёт, а "Software Engineer, Python" — нет.
+primary_stack = [
+  "фронт[- ]?[еэ]нд",
+  "разработчик интерфейсов",
+  "ui (engineer|developer)",
+  "фул+стек",
+  "front[- ]?end",
+  "full[- ]?stack",
+  "typescript",
+  "javascript",
+  "\\breact\\b",
+  "next\\.?js",
+  "\\bnode",
+  "\\bvue\\b",
+  "\\bweb\\b",
+]
+
+other_stack_exclude = [
+  "\\bjava\\b",
+  "\\.net",
+  "c#",
+  "golang",
+  "\\bgo\\b",
+  "python",
+  "ruby",
+  "rails",
+  "php",
+  "laravel",
+  "\\bios\\b",
+  "android",
+  "swift",
+  "kotlin",
+  "scala",
+  "rust",
+  "c\\+\\+",
+  "embedded",
+  "firmware",
+  "data engineer",
+  "machine learning",
+  "\\bml\\b",
+  "\\bai engineer",
+  "security",
+  "\\bsre\\b",
+  "devops",
+  "platform",
+  "infrastructure",
+  "salesforce",
+  "sap\\b",
+  "mobile",
+  "1с",
+  "1c\\b",
+  "битрикс",
+  "bitrix",
+  "wordpress",
+]
+
+[geo]
+# true — только удалёнка; false — допускать также офис/гибрид в local_locations
+remote_only = true
+
+# Страны и города, где ты можешь работать без ограничений (регулярные выражения)
+local_locations = [
+  "russia",
+  "moscow",
+  "россия",
+  "москва",
+  "\\bрф\\b",
+  "georgia(?!,? (usa|us\\b|atlanta))",
+  "tbilisi",
+  "batumi",
+  "грузия",
+  "тбилиси",
+  "armenia",
+  "kazakhstan",
+  "казахстан",
+  "serbia",
+  "cyprus",
+  "turkey",
+  "\\bcis\\b",
+  "caucasus",
+]
+
+# Широкие удалённые регионы, которые подтверждают географию
+wide_remote = [
+  "anywhere",
+  "worldwide",
+  "emea",
+  "global",
+  "весь мир",
+]
+
+# Регионы, которые допускаются на первичном фильтре (помимо local_locations и wide_remote)
+good_locations = [
+  "remote",
+  "europe",
+  "\\beu\\b",
+  "international",
+  "distributed",
+  "cet",
+  "gmt",
+  "utc",
+]
+
+# Регионы, которые нужно исключить (если не указан wide_remote)
+excluded_locations = [
+  "\\b(us|usa|u\\.s\\.|united states|canada|north america|americas|latam|latin america|brazil|mexico|colombia|argentina|chile|peru|india|pakistan|apac|asia|australia|new zealand|japan|tokyo|china|shanghai|singapore|philippines|indonesia|vietnam|malaysia|korea|africa|nigeria|kenya|egypt|new york|nyc|san francisco|sf|seattle|austin|boston|chicago|denver|toronto|vancouver|atlanta|[A-Z][a-z]+, (CA|NY|TX|WA|MA|IL|CO|GA|FL|NC|VA|OR|UT|AZ|MN|PA|NJ|OH))\\b",
+]
+
+# Страны/регионы, допустимые во фразе "anywhere in <region>"
+anywhere_in_allowed = ["world", "emea", "russia", "georgia"]
+# Фраза "anywhere in <region>" отправит вакансию в «Уточнить географию»
+anywhere_in_unclear = ["europe"]
+
+# Допустимый диапазон часовых поясов (UTC). Вакансия с окном вне этого диапазона отсеивается.
+# Оставь пустым [], чтобы отключить проверку часовых поясов.
+utc_range = [3, 4]
+
+[sources]
+# Стабильные публичные API
+greenhouse = true
+lever = true
+ashby = true
+remotive = true
+remoteok = true
+himalayas = true
+wwr = true
+hn = true
+
+# RU/СНГ и HTML-источники (могут периодически выдавать CAPTCHA или менять вёрстку)
+hh = true
+habr = true
+getmatch = true
+djinni = true
+rocketship = true
+telegram = true
+yandex = true
+huntflow = true
+
+# Часто блокируют неавторизованные запросы — включай при необходимости
+wellfound = false
+linkedin = false
+
+[sources.queries]
+ru = [
+  "frontend",
+  "react",
+  "typescript",
+  "fullstack",
+  "full stack",
+  "node.js",
+  "фронтенд",
+  "разработчик интерфейсов",
+  "UI developer",
+]
+remotive = [
+  "category=software-dev",
+  "search=frontend",
+  "search=react",
+  "search=typescript",
+  "search=full%20stack",
+]
+himalayas = [
+  "frontend engineer",
+  "full stack engineer",
+  "react developer",
+  "typescript",
+  "node.js developer",
+]
+wwr = [
+  "remote-front-end-programming-jobs",
+  "remote-full-stack-programming-jobs",
+  "remote-back-end-programming-jobs",
+]
+getmatch_slug_include = "front-?end|full-?stack|react|typescript|node-js|interfeysov"
+getmatch_slug_exclude = "\\bqa\\b|junior|react-native"
+djinni_keyword = "JavaScript"
+rocketship_slug = "frontend-developer"
+wellfound_roles = ["full-stack-engineer", "software-engineer"]
+linkedin_keywords = "React"
+linkedin_location = "EMEA"
+telegram_channels = ["job_react", "itjobsfeed?q=%23frontend"]
+telegram_title_pattern = "front[- ]?end|фронт[еэ]нд|full[- ]?stack|react|typescript|node\\.js|разработчик интерфейсов"
+yandex_professions = ["frontend-developer", "full-stack-developer"]
+huntflow_slug_include = "front|full-?stack|react|node|typescript|interfeys|software|produktov.y-razrabotchik"
+
+[digest]
+max_items = 15
+max_today = 7
+max_geo = 3
+max_practice = 3
+# Уровень, который попадает в раздел «🔵 Для тренировки» (оставь "" чтобы отключить раздел)
+practice_level = "middle"
+levels = ["senior", "middle+", "middle"]
+resume_langs = ["RU", "EN"]
+
+# Роли для скоринга, квот дайджеста и статистики трекера.
+# Можно заменить на свои (например BE / DATA / DEVOPS).
+[digest.roles.FE]
+label = "Frontend"
+quota = 9
+
+[digest.roles.FS]
+label = "Full-stack"
+quota = 5
+
+[digest.roles.OTHER]
+label = "Software Engineer"
+quota = 1
+
+[ai]
+# claude | antigravity | codex | openai | anthropic
+provider = "claude"
+# Пустая строка = модель по умолчанию для выбранного провайдера
+model = ""
+batch_size = 30
+timeout = 600

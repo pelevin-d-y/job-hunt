@@ -1,0 +1,230 @@
+# Пресет DevOps / SRE / Platform Engineer.
+# Создан через `python3 jobhunt.py init --preset devops` — настрой под свой стек и регион.
+
+[search]
+max_age_days = 21
+max_age_ats_days = 45
+
+title_include = [
+  "devops",
+  "devsecops",
+  "\\bsre\\b",
+  "site reliability",
+  "platform engineer",
+  "infrastructure engineer",
+  "cloud engineer",
+  "kubernetes",
+  "инженер (инфраструктур|надежност|надежности|надёжност)",
+  "системный инженер",
+]
+
+title_exclude = [
+  "\\bintern\\b",
+  "internship",
+  "junior",
+  "\\bjr\\b",
+  "стаж[её]р",
+  "младший",
+  "руководитель",
+  "graduate",
+  "\\bstaff\\b",
+  "principal",
+  "distinguished",
+  "director",
+  "\\bvp\\b",
+  "head of",
+  "manager",
+  "sales",
+  "recruit",
+  "designer",
+  "analyst",
+  "аналитик",
+  "front[- ]?end",
+  "фронт[- ]?[еэ]нд",
+  "\\bqa\\b",
+  "тестировщик",
+  "helpdesk",
+  "support desk",
+  "техподдержк",
+  "french",
+  "german\\b",
+  "spanish",
+  "italian",
+  "japanese",
+  "korean",
+  "mandarin",
+  "portuguese",
+  "dutch",
+  "polish",
+  "turkish",
+  "arabic",
+  "hebrew",
+]
+
+primary_stack = [
+  "devops",
+  "\\bsre\\b",
+  "site reliability",
+  "platform",
+  "infrastructure",
+  "kubernetes",
+  "k8s",
+  "terraform",
+  "cloud",
+  "aws",
+  "gcp",
+  "linux",
+  "ci/cd",
+]
+
+other_stack_exclude = [
+  "\\bios\\b",
+  "android",
+  "swift",
+  "flutter",
+  "embedded",
+  "firmware",
+  "salesforce",
+  "sap\\b",
+  "1с",
+  "1c\\b",
+  "битрикс",
+  "bitrix",
+  "wordpress",
+]
+
+[geo]
+remote_only = true
+
+local_locations = [
+  "russia",
+  "moscow",
+  "россия",
+  "москва",
+  "\\bрф\\b",
+  "georgia(?!,? (usa|us\\b|atlanta))",
+  "tbilisi",
+  "batumi",
+  "грузия",
+  "тбилиси",
+  "armenia",
+  "kazakhstan",
+  "казахстан",
+  "serbia",
+  "cyprus",
+  "turkey",
+  "\\bcis\\b",
+  "caucasus",
+]
+
+wide_remote = [
+  "anywhere",
+  "worldwide",
+  "emea",
+  "global",
+  "весь мир",
+]
+
+good_locations = [
+  "remote",
+  "europe",
+  "\\beu\\b",
+  "international",
+  "distributed",
+  "cet",
+  "gmt",
+  "utc",
+]
+
+excluded_locations = [
+  "\\b(us|usa|u\\.s\\.|united states|canada|north america|americas|latam|latin america|brazil|mexico|colombia|argentina|chile|peru|india|pakistan|apac|asia|australia|new zealand|japan|tokyo|china|shanghai|singapore|philippines|indonesia|vietnam|malaysia|korea|africa|nigeria|kenya|egypt|new york|nyc|san francisco|sf|seattle|austin|boston|chicago|denver|toronto|vancouver|atlanta|[A-Z][a-z]+, (CA|NY|TX|WA|MA|IL|CO|GA|FL|NC|VA|OR|UT|AZ|MN|PA|NJ|OH))\\b",
+]
+
+anywhere_in_allowed = ["world", "emea", "russia", "georgia"]
+anywhere_in_unclear = ["europe"]
+utc_range = [3, 4]
+
+[sources]
+greenhouse = true
+lever = true
+ashby = true
+remotive = true
+remoteok = true
+himalayas = true
+wwr = true
+hn = true
+
+hh = true
+habr = true
+getmatch = true
+djinni = true
+rocketship = true
+telegram = true
+yandex = true
+huntflow = true
+
+wellfound = false
+linkedin = false
+
+[sources.queries]
+ru = [
+  "devops",
+  "sre",
+  "platform engineer",
+  "kubernetes",
+  "инженер инфраструктуры",
+]
+remotive = [
+  "category=devops-sysadmin",
+  "search=devops",
+  "search=sre",
+  "search=kubernetes",
+]
+himalayas = [
+  "devops engineer",
+  "site reliability engineer",
+  "platform engineer",
+  "cloud infrastructure engineer",
+]
+wwr = [
+  "remote-devops-sysadmin-jobs",
+]
+getmatch_slug_include = "devops|sre|platform|infrastructure|cloud|kubernetes"
+getmatch_slug_exclude = "\\bqa\\b|junior|front-?end|mobile"
+djinni_keyword = "DevOps"
+rocketship_slug = "devops-engineer"
+wellfound_roles = ["devops-engineer"]
+linkedin_keywords = "DevOps Engineer"
+linkedin_location = "EMEA"
+# Добавь свои публичные Telegram-каналы вида channel_name или channel_name?q=%23tag
+telegram_channels = ["itjobsfeed?q=%23devops"]
+telegram_title_pattern = "devops|devsecops|\\bsre\\b|site reliability|platform|infrastructure|kubernetes"
+yandex_professions = ["devops"]
+huntflow_slug_include = "devops|sre|infra|platform|cloud"
+
+[digest]
+max_items = 15
+max_today = 7
+max_geo = 3
+max_practice = 3
+practice_level = "middle"
+levels = ["senior", "middle+", "middle"]
+resume_langs = ["RU", "EN"]
+
+[digest.roles.DEVOPS]
+label = "DevOps"
+quota = 8
+
+[digest.roles.SRE]
+label = "SRE / Platform"
+quota = 5
+
+[digest.roles.OTHER]
+label = "Cloud / Infra"
+quota = 2
+
+[ai]
+provider = "claude"
+model = ""
+batch_size = 30
+timeout = 600

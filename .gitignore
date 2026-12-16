@@ -1,0 +1,17 @@
+# Секреты и локальные настройки
+.env
+config/config.toml
+config/profile.md
+config/resume.md
+config/companies.json
+
+# Сгенерированные данные и состояние
+data/
+launchd/
+*.tmp
+
+# Python и система
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/

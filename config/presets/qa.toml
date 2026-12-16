@@ -1,0 +1,221 @@
+# Пресет QA Automation / SDET.
+# Создан через `python3 jobhunt.py init --preset qa` — настрой под свой язык автотестов и регион.
+
+[search]
+max_age_days = 21
+max_age_ats_days = 45
+
+title_include = [
+  "\\bqa\\b",
+  "\\baqa\\b",
+  "\\bsdet\\b",
+  "quality assurance",
+  "quality engineer",
+  "test automation",
+  "automation engineer",
+  "test engineer",
+  "тестировщик",
+  "инженер по тестированию",
+  "автоматизатор тестир",
+]
+
+title_exclude = [
+  "\\bintern\\b",
+  "internship",
+  "junior",
+  "\\bjr\\b",
+  "стаж[её]р",
+  "младший",
+  "руководитель",
+  "graduate",
+  "\\bstaff\\b",
+  "principal",
+  "distinguished",
+  "director",
+  "\\bvp\\b",
+  "head of",
+  "manager",
+  "sales",
+  "recruit",
+  "designer",
+  "analyst",
+  "аналитик",
+  "game tester",
+  "crowd",
+  "french",
+  "german\\b",
+  "spanish",
+  "italian",
+  "japanese",
+  "korean",
+  "mandarin",
+  "portuguese",
+  "dutch",
+  "polish",
+  "turkish",
+  "arabic",
+  "hebrew",
+]
+
+primary_stack = [
+  "\\bqa\\b",
+  "\\baqa\\b",
+  "\\bsdet\\b",
+  "quality",
+  "test",
+  "automation",
+  "playwright",
+  "cypress",
+  "selenium",
+  "pytest",
+  "тестиров",
+]
+
+other_stack_exclude = [
+  "embedded",
+  "firmware",
+  "hardware",
+  "salesforce",
+  "sap\\b",
+  "1с",
+  "1c\\b",
+  "битрикс",
+  "bitrix",
+  "wordpress",
+]
+
+[geo]
+remote_only = true
+
+local_locations = [
+  "russia",
+  "moscow",
+  "россия",
+  "москва",
+  "\\bрф\\b",
+  "georgia(?!,? (usa|us\\b|atlanta))",
+  "tbilisi",
+  "batumi",
+  "грузия",
+  "тбилиси",
+  "armenia",
+  "kazakhstan",
+  "казахстан",
+  "serbia",
+  "cyprus",
+  "turkey",
+  "\\bcis\\b",
+  "caucasus",
+]
+
+wide_remote = [
+  "anywhere",
+  "worldwide",
+  "emea",
+  "global",
+  "весь мир",
+]
+
+good_locations = [
+  "remote",
+  "europe",
+  "\\beu\\b",
+  "international",
+  "distributed",
+  "cet",
+  "gmt",
+  "utc",
+]
+
+excluded_locations = [
+  "\\b(us|usa|u\\.s\\.|united states|canada|north america|americas|latam|latin america|brazil|mexico|colombia|argentina|chile|peru|india|pakistan|apac|asia|australia|new zealand|japan|tokyo|china|shanghai|singapore|philippines|indonesia|vietnam|malaysia|korea|africa|nigeria|kenya|egypt|new york|nyc|san francisco|sf|seattle|austin|boston|chicago|denver|toronto|vancouver|atlanta|[A-Z][a-z]+, (CA|NY|TX|WA|MA|IL|CO|GA|FL|NC|VA|OR|UT|AZ|MN|PA|NJ|OH))\\b",
+]
+
+anywhere_in_allowed = ["world", "emea", "russia", "georgia"]
+anywhere_in_unclear = ["europe"]
+utc_range = [3, 4]
+
+[sources]
+greenhouse = true
+lever = true
+ashby = true
+remotive = true
+remoteok = true
+himalayas = true
+wwr = true
+hn = true
+
+hh = true
+habr = true
+getmatch = true
+djinni = true
+rocketship = true
+telegram = true
+yandex = true
+huntflow = true
+
+wellfound = false
+linkedin = false
+
+[sources.queries]
+ru = [
+  "qa automation",
+  "aqa",
+  "sdet",
+  "автоматизатор тестирования",
+  "инженер по тестированию",
+]
+remotive = [
+  "category=qa",
+  "search=qa",
+  "search=sdet",
+  "search=test%20automation",
+]
+himalayas = [
+  "qa engineer",
+  "qa automation",
+  "sdet",
+  "test automation engineer",
+]
+wwr = [
+  "remote-programming-jobs",
+]
+getmatch_slug_include = "\\bqa\\b|aqa|sdet|test|quality|avtomatizator"
+getmatch_slug_exclude = "junior|intern|stazher"
+djinni_keyword = "QA"
+rocketship_slug = "qa-engineer"
+wellfound_roles = ["qa-engineer"]
+linkedin_keywords = "QA Automation"
+linkedin_location = "EMEA"
+# Добавь свои публичные Telegram-каналы вида channel_name или channel_name?q=%23tag
+telegram_channels = ["itjobsfeed?q=%23qa"]
+telegram_title_pattern = "\\bqa\\b|\\baqa\\b|\\bsdet\\b|quality|test|тестиров"
+yandex_professions = ["qa-engineer"]
+huntflow_slug_include = "qa|aqa|sdet|test|quality"
+
+[digest]
+max_items = 15
+max_today = 7
+max_geo = 3
+max_practice = 3
+practice_level = "middle"
+levels = ["senior", "middle+", "middle"]
+resume_langs = ["RU", "EN"]
+
+[digest.roles.AQA]
+label = "QA Automation / SDET"
+quota = 10
+
+[digest.roles.QA]
+label = "Full-stack QA"
+quota = 4
+
+[digest.roles.OTHER]
+label = "Quality / Performance"
+quota = 1
+
+[ai]
+provider = "claude"
+model = ""
+batch_size = 30
+timeout = 600
