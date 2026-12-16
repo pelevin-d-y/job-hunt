@@ -1,8 +1,20 @@
 #!/usr/bin/env python3
 """Единая точка входа Job Hunt (чистый Python 3.11+, без внешних зависимостей)."""
+from __future__ import annotations
+
+import sys
+
+if sys.version_info < (3, 11):
+    raise SystemExit(
+        f"Требуется Python 3.11+, сейчас запущен {sys.version.split()[0]} ({sys.executable}).\n"
+        "Варианты запуска:\n"
+        "  • через uv (сам скачает Python 3.12): uv run jobhunt.py ...\n"
+        "  • через Homebrew на macOS:            brew install python && python3 jobhunt.py ...\n"
+        "  • явно указать версию:                python3.12 jobhunt.py ..."
+    )
+
 import argparse
 import shutil
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 

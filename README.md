@@ -18,6 +18,11 @@
 
 Требуется только **Python 3.11+** и один из ИИ-провайдеров (CLI или API-ключ).
 
+> Если на машине стоит старый системный Python (например, `3.9` на macOS):
+> - `uv`, `mise`, `pyenv` и `asdf` сами подхватят версию из `.python-version` (`3.12`);
+> - через [uv](https://docs.astral.sh/uv/) можно запускать вообще без установки Python: `uv run jobhunt.py init` (подставляй `uv run` вместо `python3`);
+> - либо установи свежий Python: `brew install python` (macOS) / `apt install python3.12` (Linux).
+
 ### 1. Создай стартовые конфиги (выбери пресет)
 
 ```sh

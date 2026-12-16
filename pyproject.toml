@@ -1,0 +1,11 @@
+[project]
+name = "job-hunt"
+version = "0.1.0"
+description = "Локальный сборщик и ИИ-скоринг вакансий на чистом Python (0 зависимостей) с Telegram-ботом и трекером откликов"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
