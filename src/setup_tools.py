@@ -147,7 +147,7 @@ def doctor(*, offline: bool = False) -> int:
     else:
         try:
             me = tg.api("getMe", timeout=15)
-            report("ok", f"Telegram-бот активен: @{me.get('username')} · chat_id={chat}")
+            report("ok", f"Telegram-бот активен: @{me.get('username')} · chat_id={chat} (для работы кнопок нужен запущенный `tg listen`)")
         except Exception as e:
             report("err", f"Ошибка проверки Telegram-бота: {e}")
 

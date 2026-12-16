@@ -118,6 +118,8 @@ def send_text(text: str, *, keyboard: dict | None = None, html_mode: bool = True
                 print(f"{e} → отправляю как обычный текст", file=sys.stderr)
         api("sendMessage", msg)
     print(f"Отправлено сообщений в Telegram: {len(chunks)}")
+    if keyboard:
+        print("ℹ️  Для работы inline-кнопок должен быть запущен обработчик: python3 jobhunt.py tg listen (или автозапуск через schedule)")
     return len(chunks)
 
 
